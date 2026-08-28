@@ -1,0 +1,1233 @@
+Mission 1 — Analyze the Email
+
+1. Who is the target?
+
+The target is Alvin, the student account holder mentioned in the email.
+
+2. Who is the supposed sender?
+
+The supposed sender is IT Support, using the email address:
+
+`support@school-security.example`
+
+3. What is the attacker asking for?
+
+The attacker is asking Alvin to click the provided link and enter his username and password.
+
+4. What creates urgency?
+
+The email claims that Alvin's account will be suspended today unless he verifies his account immediately. This creates pressure and encourages the victim to act without thinking carefully.
+
+5. What information makes the message convincing?
+
+The message uses Alvin's name, claims that there was unusual activity on his student account, and presents itself as coming from IT Support. These details make the email appear more legitimate.
+
+6. What could the attacker gain?
+
+The attacker could gain Alvin's student account credentials. These credentials could potentially be used to access his student account and other systems if the same password is reused elsewhere.
+
+7. Red Flags
+
+1. The email unexpectedly claims that unusual activity was detected.
+2. It threatens that the account will be suspended today.
+3. It uses urgent language such as "immediately."
+4. It asks the recipient to click a link in the email.
+5. It asks for a username and password.
+6. The login URL uses a suspicious domain rather than an official school domain.
+7. The email provides no specific details about the alleged unusual activity.
+8. It uses a generic sign-off: "IT Support Team."
+9. It pressures the recipient to act quickly instead of independently accessing the official school website.
+
+sender = "support@school-security.example"
+
+subject = "URGENT: Account Verification Required"
+
+email_body = """Hi Alvin,
+
+We noticed unusual activity on your student account.
+
+Your account will be suspended today unless you verify your account
+immediately.
+
+Please click the link below:
+
+http://school-account-verification.example/login
+
+Enter your username and password to continue.
+
+IT Support Team"""
+
+
+print("PHISHING EMAIL DETECTOR")
+print()
+print("Sender:")
+print(sender)
+print()
+print("Subject:")
+print(subject)
+print()
+print("Message:")
+print(email_body)
+
+sender = "support@school-security.example"
+
+subject = "URGENT: Account Verification Required"
+
+email_body = """Hi Alvin,
+
+We noticed unusual activity on your student account.
+
+Your account will be suspended today unless you verify your account
+immediately.
+
+Please click the link below:
+
+http://school-account-verification.example/login
+
+Enter your username and password to continue.
+
+IT Support Team"""
+
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+print("PHISHING EMAIL DETECTOR")
+print()
+print("Sender:")
+print(sender)
+print()
+print("Subject:")
+print(subject)
+print()
+print("Message:")
+print(email_body)
+print()
+print("SUSPICIOUS INDICATORS")
+print()
+
+for word in suspicious_words:
+    if word in email_body.lower():
+        print("[!] " + word)
+
+Mission 4 — Build a Risk Score
+
+Risk Score
+
+The program gives every suspicious indicator one point.
+
+The suspicious indicators found in the email are:
+
+- urgent
+- verify
+- password
+- click
+- suspended
+- immediately
+
+Therefore, the total risk score is:
+
+RISK SCORE: 6
+
+Since 6 is 4 or higher:
+
+RISK LEVEL: HIGH
+
+Question
+
+Why does a high number of indicators increase concern?
+
+A high number of suspicious indicators increases concern because it means
+the email contains multiple characteristics commonly associated with
+phishing. For example, the message uses urgency, requests a password,
+asks the user to click a link, and threatens account suspension.
+The more suspicious indicators that appear together, the more likely the
+message deserves careful investigation rather than being trusted immediately.
+
+sender = "support@school-security.example"
+
+subject = "URGENT: Account Verification Required"
+
+email_body = """Hi Alvin,
+
+We noticed unusual activity on your student account.
+
+Your account will be suspended today unless you verify your account
+immediately.
+
+Please click the link below:
+
+http://school-account-verification.example/login
+
+Enter your username and password to continue.
+
+IT Support Team"""
+
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+print("PHISHING EMAIL DETECTOR")
+print()
+print("Sender:")
+print(sender)
+print()
+print("Subject:")
+print(subject)
+print()
+print("Message:")
+print(email_body)
+print()
+print("SUSPICIOUS INDICATORS")
+print()
+
+score = 0
+
+for word in suspicious_words:
+    if word in email_body.lower():
+        print("[!] " + word)
+        score += 1
+
+print()
+print("RISK SCORE:", score)
+
+if score <= 1:
+    risk_level = "LOW"
+elif score <= 3:
+    risk_level = "MEDIUM"
+else:
+    risk_level = "HIGH"
+
+print("RISK LEVEL:", risk_level)
+
+Mission 5 — Test Multiple Emails
+
+Test Results
+
+Email A
+
+RISK SCORE: 3
+
+RISK LEVEL: MEDIUM
+
+Detected indicators:
+- verify
+- click
+- immediately
+
+Email B
+
+RISK SCORE: 0
+
+RISK LEVEL: LOW
+
+No suspicious indicators were detected.
+
+Email C
+
+RISK SCORE: 0
+
+RISK LEVEL: LOW
+
+No suspicious indicators were detected.
+
+Questions
+
+1. Which email has the highest risk according to your detector?
+
+Email A has the highest risk according to the detector, with a score of 3
+and a MEDIUM risk level.
+
+2. Does the highest score automatically mean it is malicious?
+
+No. A high score does not automatically prove that an email is malicious.
+The detector only looks for specific suspicious words. A legitimate email
+could contain some of these words, while a malicious email could avoid them.
+
+3. Which email seems most convincing to a student?
+
+Email B seems the most convincing to a student because it looks like a
+normal academic message from a teacher. It mentions a specific course,
+ITE 403, a Week 5 activity, a submission deadline, and a teacher's name.
+
+4. What limitations does your detector have?
+
+The detector has several limitations:
+
+- It only searches for a small list of suspicious words.
+- It can produce false positives when legitimate emails contain suspicious
+  words.
+- It can produce false negatives when malicious emails do not contain the
+  words being searched for.
+- It currently checks the email body but not the subject.
+- It does not verify whether a sender or website is legitimate.
+- It does not analyze suspicious links.
+- It does not understand the context or intent of the message.
+- A low risk score does not guarantee that an email is safe.
+
+Email C demonstrates this limitation because it asks for account information
+and promises a ₱50,000 prize, but the detector gives it a LOW risk score
+because none of the selected suspicious keywords appear in its body.
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+emails = [
+    {
+        "name": "EMAIL A",
+        "subject": "Your account will expire today",
+        "body": """Your account is scheduled for suspension.
+Click here to verify your account immediately."""
+    },
+    {
+        "name": "EMAIL B",
+        "subject": "ITE 403 Week 5 Submission",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for ITE 403.
+Your Week 5 activity appears to be missing.
+Please review your submission before 3 PM.
+
+Thank you,
+Dr. Santos"""
+    },
+    {
+        "name": "EMAIL C",
+        "subject": "Congratulations! You Won!",
+        "body": """You have won ₱50,000.
+Send your account information to claim your prize."""
+    }
+]
+
+print("PHISHING EMAIL DETECTOR")
+print("=" * 30)
+
+for email in emails:
+    score = 0
+    indicators = []
+
+    for word in suspicious_words:
+        if word in email["body"].lower():
+            indicators.append(word)
+            score += 1
+
+    if score <= 1:
+        risk_level = "LOW"
+    elif score <= 3:
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "HIGH"
+
+    print()
+    print(email["name"])
+    print("Subject:", email["subject"])
+    print("Suspicious indicators:")
+
+    if indicators:
+        for word in indicators:
+            print("[!] " + word)
+    else:
+        print("None detected")
+
+    print("RISK SCORE:", score)
+    print("RISK LEVEL:", risk_level)
+
+Mission 6 — Spear-Phishing Analysis
+
+Targeted Email Analysis
+
+Victim's Name
+
+The victim is Alvin.
+
+Course Information
+
+The email specifically mentions ITE 403.
+
+Specific Activity
+
+The email claims that Alvin's Week 5 activity is missing.
+
+Claimed Sender Relationship
+
+The sender claims to be Dr. Maria Santos, Alvin's instructor.
+
+Deadline
+
+The sender says that she needs to finalize the grades today.
+
+Link
+
+The email asks Alvin to review his submission using a provided [LINK].
+
+Trust Being Exploited
+
+The attacker is exploiting Alvin's potential trust in his instructor and
+his concern about submitting coursework and receiving grades.
+
+Possible Information the Attacker Wants
+
+The attacker could be attempting to obtain Alvin's username, password,
+student-account information, or access to his student account through the
+link.
+
+Why Is This More Convincing?
+
+This email could be more convincing than a generic phishing email because
+it contains specific information about the victim's academic situation.
+Using Alvin's name, ITE 403, Week 5, the instructor's name, and a grading
+deadline makes the message appear familiar and relevant.
+
+This is characteristic of spear-phishing, where an attacker creates a
+more targeted message instead of sending the same generic message to many
+people.
+
+Spear-Phishing Indicators Added
+
+The detector now checks for at least two targeted indicators:
+
+1. ITE 403 — identifies a specific course.
+2. Week 5 — identifies a specific academic activity.
+
+These indicators are added to the risk score when they are detected.
+
+Limitation
+
+Detecting these phrases does not prove that an email is malicious. A real
+teacher could legitimately mention ITE 403 or Week 5. The detector should
+therefore be treated as a warning system rather than a final decision maker.
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+spear_phishing_indicators = [
+    "week 5",
+    "ite 403"
+]
+
+emails = [
+    {
+        "name": "EMAIL A",
+        "subject": "Your account will expire today",
+        "body": """Your account is scheduled for suspension.
+Click here to verify your account immediately."""
+    },
+    {
+        "name": "EMAIL B",
+        "subject": "ITE 403 Week 5 Submission",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for ITE 403.
+Your Week 5 activity appears to be missing.
+Please review your submission before 3 PM.
+
+Thank you,
+Dr. Santos"""
+    },
+    {
+        "name": "EMAIL C",
+        "subject": "Congratulations! You Won!",
+        "body": """You have won ₱50,000.
+Send your account information to claim your prize."""
+    },
+    {
+        "name": "EMAIL D — SPEAR-PHISHING",
+        "subject": "ITE 403 — Missing Activity",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for our ITE 403 class.
+
+Your Week 5 activity appears to be missing from the submission list.
+
+Please review your submission here:
+
+[LINK]
+
+I need to finalize the grades today.
+
+Thank you,
+Dr. Maria Santos"""
+    }
+]
+
+print("PHISHING EMAIL DETECTOR")
+print("=" * 35)
+
+for email in emails:
+    score = 0
+    indicators = []
+
+    message = (email["subject"] + " " + email["body"]).lower()
+
+    # Check general phishing indicators
+    for word in suspicious_words:
+        if word in message:
+            indicators.append(word)
+            score += 1
+
+    # Check spear-phishing indicators
+    spear_indicators_found = []
+
+    for indicator in spear_phishing_indicators:
+        if indicator in message:
+            spear_indicators_found.append(indicator)
+            score += 1
+
+    print()
+    print(email["name"])
+    print("Subject:", email["subject"])
+    print("Suspicious indicators:")
+
+    if indicators:
+        for word in indicators:
+            print("[!] " + word)
+
+    if spear_indicators_found:
+        for indicator in spear_indicators_found:
+            print("[SPEAR!] " + indicator)
+
+    if not indicators and not spear_indicators_found:
+        print("None detected")
+
+    if score <= 1:
+        risk_level = "LOW"
+    elif score <= 3:
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "HIGH"
+
+    print("RISK SCORE:", score)
+    print("RISK LEVEL:", risk_level)
+
+Mission 7 — Improve Your Detector
+
+Three New Detection Rules
+
+I added four new detection rules to improve the phishing detector.
+
+1. Credential Request
+
+The detector searches for words and phrases such as:
+
+- username
+- password
+- account information
+- login credentials
+
+This matters because phishing attacks commonly attempt to trick victims
+into providing credentials or other sensitive account information.
+
+2. Suspicious Link
+
+The detector searches for:
+
+- http://
+- https://
+- [LINK]
+- click here
+
+This matters because phishing emails frequently direct victims to websites
+designed to collect information or perform other malicious actions.
+
+3. Threatening Language
+
+The detector searches for phrases such as:
+
+- suspended
+- expire
+- account will be closed
+- account will be locked
+
+This matters because attackers may use threats or fear of losing access to
+pressure victims into acting without carefully checking the message.
+
+4. Prize/Reward Language
+
+The detector searches for:
+
+- won
+- winner
+- prize
+- reward
+- ₱50,000
+- claim your prize
+
+This matters because fake prizes and rewards can encourage victims to reveal
+personal or financial information.
+
+Improvements
+
+The improved detector now:
+
+1. Detects the original suspicious indicators.
+2. Detects four additional categories of suspicious behavior.
+3. Calculates a risk score automatically.
+4. Determines LOW, MEDIUM, or HIGH risk.
+5. Provides a recommendation based on the risk level.
+
+Important Limitation
+
+A risk score does not automatically prove that an email is malicious.
+Legitimate emails can contain links, account-related words, deadlines,
+or other indicators. The detector should be used as a warning system and
+not as a replacement for careful verification.
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+# New detection rules
+detection_rules = {
+    "Credential Request": [
+        "username",
+        "password",
+        "account information",
+        "login credentials"
+    ],
+    "Suspicious Link": [
+        "http://",
+        "https://",
+        "[link]",
+        "click here"
+    ],
+    "Threatening Language": [
+        "suspended",
+        "expire",
+        "account will be closed",
+        "account will be locked"
+    ],
+    "Prize/Reward Language": [
+        "won",
+        "winner",
+        "prize",
+        "reward",
+        "₱50,000",
+        "claim your prize"
+    ]
+}
+
+emails = [
+    {
+        "name": "EMAIL A",
+        "subject": "Your account will expire today",
+        "body": """Your account is scheduled for suspension.
+Click here to verify your account immediately."""
+    },
+    {
+        "name": "EMAIL B",
+        "subject": "ITE 403 Week 5 Submission",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for ITE 403.
+Your Week 5 activity appears to be missing.
+Please review your submission before 3 PM.
+
+Thank you,
+Dr. Santos"""
+    },
+    {
+        "name": "EMAIL C",
+        "subject": "Congratulations! You Won!",
+        "body": """You have won ₱50,000.
+Send your account information to claim your prize."""
+    },
+    {
+        "name": "EMAIL D — SPEAR-PHISHING",
+        "subject": "ITE 403 — Missing Activity",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for our ITE 403 class.
+
+Your Week 5 activity appears to be missing from the submission list.
+
+Please review your submission here:
+
+[LINK]
+
+I need to finalize the grades today.
+
+Thank you,
+Dr. Maria Santos"""
+    }
+]
+
+print("PHISHING EMAIL DETECTOR")
+print("=" * 40)
+
+for email in emails:
+    score = 0
+    detected = []
+
+    message = (email["subject"] + " " + email["body"]).lower()
+
+    # Original indicators
+    for word in suspicious_words:
+        if word in message:
+            detected.append("[!] " + word)
+            score += 1
+
+    # New detection rules
+    for rule, indicators in detection_rules.items():
+        rule_detected = False
+
+        for indicator in indicators:
+            if indicator.lower() in message:
+                rule_detected = True
+                break
+
+        if rule_detected:
+            detected.append("[RULE] " + rule)
+            score += 1
+
+    # Determine risk level
+    if score <= 1:
+        risk_level = "LOW"
+        recommendation = "Exercise normal caution and verify the sender if needed."
+    elif score <= 3:
+        risk_level = "MEDIUM"
+        recommendation = "Be cautious. Verify the message before clicking links or sharing information."
+    else:
+        risk_level = "HIGH"
+        recommendation = "Do not click links or provide information. Verify the sender through an official channel."
+
+    print()
+    print(email["name"])
+    print("Subject:", email["subject"])
+    print()
+    print("Detected Indicators:")
+
+    if detected:
+        for item in detected:
+            print(item)
+    else:
+        print("None detected")
+
+    print()
+    print("RISK SCORE:", score)
+    print("RISK LEVEL:", risk_level)
+    print("RECOMMENDATION:", recommendation)
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+detection_rules = {
+    "Credential Request": [
+        "username",
+        "password",
+        "account information",
+        "login credentials"
+    ],
+    "Suspicious Link": [
+        "http://",
+        "https://",
+        "[link]",
+        "click here"
+    ],
+    "Threatening Language": [
+        "suspended",
+        "expire",
+        "account will be closed",
+        "account will be locked"
+    ],
+    "Prize/Reward Language": [
+        "won",
+        "winner",
+        "prize",
+        "reward",
+        "claim your prize",
+        "₱50,000"
+    ],
+    "Targeted Information": [
+        "ite 403",
+        "week 5",
+        "submission",
+        "grades"
+    ]
+}
+
+emails = [
+    {
+        "name": "EMAIL A",
+        "sender": "support@school-security.example",
+        "subject": "URGENT: Account Verification Required",
+        "body": """Hi Alvin,
+
+We noticed unusual activity on your student account.
+
+Your account will be suspended today unless you verify your account
+immediately.
+
+Please click the link below:
+
+http://school-account-verification.example/login
+
+Enter your username and password to continue.
+
+IT Support Team"""
+    },
+
+    {
+        "name": "EMAIL B",
+        "sender": "maria.santos@university-example.edu",
+        "subject": "ITE 403 — Missing Activity",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for our ITE 403 class.
+
+Your Week 5 activity appears to be missing from the submission list.
+
+Please review your submission here:
+
+[LINK]
+
+I need to finalize the grades today.
+
+Thank you,
+Dr. Maria Santos"""
+    },
+
+    {
+        "name": "EMAIL C",
+        "sender": "unknown@example.com",
+        "subject": "Congratulations! You Won!",
+        "body": """You have won ₱50,000.
+
+Send your account information to claim your prize."""
+    }
+]
+
+
+def analyze_email(email):
+    score = 0
+    indicators = []
+    rules_found = []
+
+    message = (email["subject"] + " " + email["body"]).lower()
+
+    # Original suspicious-word detection
+    for word in suspicious_words:
+        if word in message:
+            indicators.append(word)
+            score += 1
+
+    # Additional detection rules
+    for rule, keywords in detection_rules.items():
+        found = False
+
+        for keyword in keywords:
+            if keyword.lower() in message:
+                found = True
+                break
+
+        if found:
+            rules_found.append(rule)
+            score += 1
+
+    # Determine risk level
+    if score <= 1:
+        risk_level = "LOW"
+    elif score <= 3:
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "HIGH"
+
+    # Determine possible attack
+    targeted_rules = [
+        "Targeted Information"
+    ]
+
+    if "Targeted Information" in rules_found:
+        attack_type = "Spear Phishing"
+    elif score >= 2:
+        attack_type = "Phishing"
+    else:
+        attack_type = "Other"
+
+    # Recommendation
+    if risk_level == "HIGH":
+        recommendation = (
+            "Do not click links or provide information. "
+            "Verify the sender through an official channel."
+        )
+    elif risk_level == "MEDIUM":
+        recommendation = (
+            "Be cautious. Verify the message before clicking links "
+            "or sharing information."
+        )
+    else:
+        recommendation = (
+            "No major indicators were detected, but remain cautious "
+            "and verify unexpected requests."
+        )
+
+    return score, risk_level, attack_type, recommendation, indicators, rules_found
+
+
+print("====================================")
+print("       PHISHING EMAIL DETECTOR")
+print("====================================")
+
+for email in emails:
+
+    score, risk_level, attack_type, recommendation, indicators, rules_found = analyze_email(email)
+
+    print()
+    print(email["name"])
+    print()
+    print("Sender:")
+    print(email["sender"])
+
+    print("Subject:")
+    print(email["subject"])
+
+    print()
+    print("INDICATORS FOUND")
+    print("------------------------------------")
+
+    if indicators:
+        for indicator in indicators:
+            print("[!] " + indicator)
+
+    for rule in rules_found:
+        print("[!] " + rule)
+
+    if not indicators and not rules_found:
+        print("[!] No indicators detected")
+
+    print()
+    print("RISK SCORE:", score)
+    print("RISK LEVEL:", risk_level)
+
+    print()
+    print("POSSIBLE ATTACK:")
+    print(attack_type)
+
+    print()
+    print("RECOMMENDATION:")
+    print(recommendation)
+
+    print()
+    print("====================================")
+
+    Final Mission — Security Analyst Report
+
+Security Analyst Report
+
+1. What makes the email suspicious?
+
+The emails contain several characteristics associated with phishing,
+including urgent language, suspicious links, requests for account
+information, threats of account suspension, and unexpected prize claims.
+
+The targeted ITE 403 email is particularly suspicious because it contains
+specific information about the victim's course and activity while directing
+the victim to a link.
+
+2. What information does the attacker know about the target?
+
+The spear-phishing email demonstrates knowledge of the target's name,
+Alvin, as well as the ITE 403 course and the specific Week 5 activity.
+It also refers to the student's submission and grades.
+
+3. What human behavior is being exploited?
+
+The attacker is exploiting trust, curiosity, fear, urgency, and the
+victim's desire to avoid missing an assignment or having an account
+suspended.
+
+For example, a student may be more likely to follow a message that appears
+to come from an instructor because they are concerned about their grades.
+
+4. What vulnerability is being exploited?
+
+The main vulnerability is human trust and social engineering rather than
+a technical software vulnerability.
+
+The attacker attempts to manipulate the victim into voluntarily providing
+information or clicking a malicious link.
+
+5. What could happen if the victim follows the instructions?
+
+The victim could provide their username, password, or other account
+information to an attacker.
+
+The attacker could potentially use stolen credentials to access the
+student account or other systems where the same credentials are reused.
+The victim could also be redirected to a malicious website.
+
+6. What should the victim do instead?
+
+The victim should not click suspicious links or provide passwords through
+an unexpected email.
+
+Instead, the victim should independently open the official school website
+or application, verify the account or assignment there, and contact the
+school's IT department or instructor through a trusted communication
+channel if necessary.
+
+7. What are the limitations of your Python detector?
+
+The detector is only a basic warning system.
+
+Its limitations include:
+
+- It searches for predefined words and phrases.
+- It can produce false positives.
+- It can produce false negatives.
+- A malicious email can avoid the detector's keywords.
+- A legitimate email can contain suspicious words.
+- It does not verify whether a sender's email address is authentic.
+- It does not safely inspect or analyze the destination of a link.
+- It does not understand the full context of an email.
+- It cannot prove that an email is malicious.
+- It cannot replace human judgment or proper security procedures.
+
+Conclusion
+
+The detector can help identify common warning signs, but a security analyst
+should not rely on a numerical score alone. The context of the message,
+sender, requested action, links, and information being requested should all
+be considered before deciding whether an email is trustworthy.
+
+suspicious_words = [
+    "urgent",
+    "verify",
+    "password",
+    "click",
+    "suspended",
+    "immediately"
+]
+
+detection_rules = {
+    "Credential Request": [
+        "username",
+        "password",
+        "account information",
+        "login credentials"
+    ],
+    "Suspicious Link": [
+        "http://",
+        "https://",
+        "[link]",
+        "click here"
+    ],
+    "Threatening Language": [
+        "suspended",
+        "expire",
+        "account will be closed",
+        "account will be locked"
+    ],
+    "Prize/Reward Language": [
+        "won",
+        "winner",
+        "prize",
+        "reward",
+        "claim your prize",
+        "₱50,000"
+    ],
+    "Targeted Information": [
+        "ite 403",
+        "week 5",
+        "submission",
+        "grades"
+    ]
+}
+
+emails = [
+    {
+        "name": "EMAIL A",
+        "sender": "support@school-security.example",
+        "subject": "URGENT: Account Verification Required",
+        "body": """Hi Alvin,
+
+We noticed unusual activity on your student account.
+
+Your account will be suspended today unless you verify your account
+immediately.
+
+Please click the link below:
+
+http://school-account-verification.example/login
+
+Enter your username and password to continue.
+
+IT Support Team"""
+    },
+
+    {
+        "name": "EMAIL B",
+        "sender": "maria.santos@university-example.edu",
+        "subject": "ITE 403 — Missing Activity",
+        "body": """Hi Alvin,
+
+I'm checking the submissions for our ITE 403 class.
+
+Your Week 5 activity appears to be missing from the submission list.
+
+Please review your submission here:
+
+[LINK]
+
+I need to finalize the grades today.
+
+Thank you,
+Dr. Maria Santos"""
+    },
+
+    {
+        "name": "EMAIL C",
+        "sender": "unknown@example.com",
+        "subject": "Congratulations! You Won!",
+        "body": """You have won ₱50,000.
+
+Send your account information to claim your prize."""
+    }
+]
+
+
+def analyze_email(email):
+    score = 0
+    indicators = []
+    rules_found = []
+
+    message = (email["subject"] + " " + email["body"]).lower()
+
+    # Original suspicious-word detection
+    for word in suspicious_words:
+        if word in message:
+            indicators.append(word)
+            score += 1
+
+    # Additional detection rules
+    for rule, keywords in detection_rules.items():
+        found = False
+
+        for keyword in keywords:
+            if keyword.lower() in message:
+                found = True
+                break
+
+        if found:
+            rules_found.append(rule)
+            score += 1
+
+    # Determine risk level
+    if score <= 1:
+        risk_level = "LOW"
+    elif score <= 3:
+        risk_level = "MEDIUM"
+    else:
+        risk_level = "HIGH"
+
+    # Determine possible attack
+    targeted_rules = [
+        "Targeted Information"
+    ]
+
+    if "Targeted Information" in rules_found:
+        attack_type = "Spear Phishing"
+    elif score >= 2:
+        attack_type = "Phishing"
+    else:
+        attack_type = "Other"
+
+    # Recommendation
+    if risk_level == "HIGH":
+        recommendation = (
+            "Do not click links or provide information. "
+            "Verify the sender through an official channel."
+        )
+    elif risk_level == "MEDIUM":
+        recommendation = (
+            "Be cautious. Verify the message before clicking links "
+            "or sharing information."
+        )
+    else:
+        recommendation = (
+            "No major indicators were detected, but remain cautious "
+            "and verify unexpected requests."
+        )
+
+    return score, risk_level, attack_type, recommendation, indicators, rules_found
+
+
+print("====================================")
+print("       PHISHING EMAIL DETECTOR")
+print("====================================")
+
+for email in emails:
+
+    score, risk_level, attack_type, recommendation, indicators, rules_found = analyze_email(email)
+
+    print()
+    print(email["name"])
+    print()
+    print("Sender:")
+    print(email["sender"])
+
+    print("Subject:")
+    print(email["subject"])
+
+    print()
+    print("INDICATORS FOUND")
+    print("------------------------------------")
+
+    if indicators:
+        for indicator in indicators:
+            print("[!] " + indicator)
+
+    for rule in rules_found:
+        print("[!] " + rule)
+
+    if not indicators and not rules_found:
+        print("[!] No indicators detected")
+
+    print()
+    print("RISK SCORE:", score)
+    print("RISK LEVEL:", risk_level)
+
+    print()
+    print("POSSIBLE ATTACK:")
+    print(attack_type)
+
+    print()
+    print("RECOMMENDATION:")
+    print(recommendation)
+
+    print()
+    print("====================================")
